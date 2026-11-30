@@ -37,3 +37,5 @@ Thumbs.db
 # 文档：只上传仓库主页 README
 *.md
 !README.md
+.env.production.bak*
+diagnose-login.sh
