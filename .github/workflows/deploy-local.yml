@@ -11,8 +11,10 @@ jobs:
       - name: 1. 拉取仓库最新代码
         run: |
           cd /home/yangruikun/admin-fullstack-cloud
-          git fetch origin main
-          git reset --hard origin/main
+          git remote set-url fork "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch fork main
+          git reset --hard FETCH_HEAD
+          git remote set-url fork "git@github.com:${{ github.repository }}.git"
           echo "=== 当前部署版本 ==="
           git log -1 --oneline
       - name: 2. 检查后端 .env 是否存在
@@ -35,7 +37,6 @@ jobs:
           docker exec fastapi-admin python seed_data.py || true
       - name: 6. 输出容器状态
         run: docker ps
-      # 新增：手动清理，减少孤儿进程，解决Complete job卡死
       - name: 7. 手动清理残留后台进程
         run: |
           docker system prune -f --filter "until=1m"
